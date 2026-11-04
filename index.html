@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--csp-->
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111113">
+  <title>Install Plex Discord Presence</title>
+  <meta name="description" content="Show what you watch and listen to on Plex as your Discord status. One command to install on macOS, Linux and Windows.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <!-- Background: static gradient first, the WebGPU shader fades in on top when it is ready. -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-fallback"></div>
+    <canvas id="shader" class="bg-shader"></canvas>
+  </div>
+
+  <main class="stage">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title" class="brand">
+        <a href="%SOURCE_URL%" rel="noopener noreferrer" aria-label="zeroXmrcl/plex-discord-presence on GitHub"><span class="brand-owner">zeroXmrcl/</span><span class="brand-repo">plex-discord-presence</span></a>
+      </h1>
+
+      <div class="tabs" role="tablist" aria-label="Your operating system">
+        <span class="tab-pill" aria-hidden="true"></span>
+        <button class="tab" role="tab" id="tab-unix" data-os="unix" aria-selected="true" aria-controls="panel" tabindex="0">macOS / Linux</button>
+        <button class="tab" role="tab" id="tab-windows" data-os="windows" aria-selected="false" aria-controls="panel" tabindex="-1">Windows</button>
+      </div>
+
+      <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-unix">
+        <div class="cmd">
+          <span class="cmd-prompt" aria-hidden="true">$</span>
+          <code class="cmd-text" id="cmd">curl -fsSL %INSTALL_BASE_URL%/install.sh | sh</code>
+          <button class="copy" id="copy" type="button" aria-label="Copy install command">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <g class="icon-copy">
+                <rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/>
+                <path d="M15.5 8.5V6.75A2.25 2.25 0 0 0 13.25 4.5h-6.5A2.25 2.25 0 0 0 4.5 6.75v6.5a2.25 2.25 0 0 0 2.25 2.25H8.5"/>
+              </g>
+              <path class="icon-check" d="M5.5 12.5l4.25 4.25L18.5 8"/>
+            </svg>
+          </button>
+        </div>
+        <noscript>
+          <p class="hint">Windows (PowerShell): <code>irm %INSTALL_BASE_URL%/install.ps1 | iex</code></p>
+        </noscript>
+      </div>
+
+      <nav class="links" aria-label="More">
+        <a id="script-link" href="install.sh">Read the script</a>
+        <a href="SHA256SUMS">SHA-256</a>
+        <a href="%SOURCE_URL%" rel="noopener noreferrer">Source</a>
+      </nav>
+    </section>
+  </main>
+
+  <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

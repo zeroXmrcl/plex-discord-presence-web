@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+
+# Local-only shader gallery (npm run gallery), not part of the site
+gallery/
